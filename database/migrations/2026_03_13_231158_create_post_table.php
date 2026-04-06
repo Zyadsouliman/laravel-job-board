@@ -12,10 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('post', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary(); // Add a new UUID primary key column named 'id'
             $table->string('title');
             $table->string('content');
             $table->boolean('published');
+            $table->string("author")->after("content");
             $table->timestamps();
         });
     }

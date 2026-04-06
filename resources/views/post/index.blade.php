@@ -3,6 +3,9 @@
 
     @foreach ($posts as $post)
     <h1 class = "text-2xl">{{ $post->title }}</h1>
-    <p>{{ $post->content }}</p>
+    <h1 class = "text-1xl">{{ $post->author }}</h1>
+    <p> {{ $post->content }} </p>
     @endforeach
+
+    {{ $posts->links() }}
 </x-layout>
