@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Job;
 
-class jobcontroller extends Controller
+class JobController extends Controller
 {
     public function index(){
 
