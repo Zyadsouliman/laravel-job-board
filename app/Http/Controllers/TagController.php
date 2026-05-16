@@ -3,12 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\Tag;
-use App\Models\post;
 use Illuminate\Http\Request;
 
 class TagController extends Controller
 {
-    public function index(){
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
         //ORM -> Get All Data
         $data = Tag::all();
 
@@ -16,32 +19,52 @@ class TagController extends Controller
         return view("tag.index",["tags" => $data], ["Pagetitle" => "Tag"]);
     }
 
-    public function create(){
-        Tag::create([
-            "title" => "CSS"
-        ]);
-
-        return redirect("/tags");
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view("tag.create", ["Pagetitle" => "Tag - Create Tag"]);
     }
 
-    public function testmanytomany(){
-        // $Post8 = Post::find(8);
-        // $Post9 = Post::find(9);
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
 
-        // $Post8->tags()->attach([1,2]);
-        // $Post9->tags()->attach([3]);
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $tag = Tag::findOrFail($id);
+        return view("tag.show", ["tag" => $tag], ["Pagetitle" => "Tag Detail"]);
+    }
 
-        // return response()->json([
-        //     "Post8" => $Post8->tags,
-        //     "Post9" => $Post9->tags
-        // ]);
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        return view("tag.edit", ["Pagetitle" => "Tag - Edit Tag"]);
+    }
 
-        $tag = Tag::find(1);
-        $tag->posts()->attach([8,9]);
-        return response()->json([
-            "Tag" => $tag->title,
-            "Posts" => $tag->posts
-            ]);
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
 
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
     }
 }

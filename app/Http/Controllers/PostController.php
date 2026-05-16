@@ -5,9 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use Illuminate\Http\Request;
 
-class Postcontroller extends Controller
+class PostController extends Controller
 {
-    public function index(){
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
         //ORM -> Get All Data
         $data = Post::paginate(10); // Replace 5 with the number of posts you want to display per page
 
@@ -15,27 +19,52 @@ class Postcontroller extends Controller
         return view("post.index",["posts" => $data], ["Pagetitle" => "Blog"]);
     }
 
-    public function show($id){
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view("post.create", ["Pagetitle" => "Blog - Create Post"]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+       // @TODO: this will be implemented in the future
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
         $post = Post::findOrFail($id);
         return view("post.show", ["post" => $post], ["Pagetitle" => "blog detail"]);
     }
 
-    public function create(){
-        // Post::create([
-        //     // "title" => "New Post",
-        //     // "content" => "This is the content forienid key.",
-        //     // "author" => "Elzero Web School",
-        //     // "published" => true
-
-        // ]);
-
-        Post::factory(100)->create();
-
-        return redirect("/blog");
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        return view("post.edit", ["Pagetitle" => "Blog - Edit Post"]);
     }
 
-    public function delete(){
-        Post::destroy(6); // Replace 1 with the actual post ID you want to delete
-    } 
-    
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        // @TODO: this will be implemented in the future
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        // @TODO: this will be implemented in the future
+    }
 }

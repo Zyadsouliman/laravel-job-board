@@ -31,4 +31,3 @@ class Post extends Model
     }
 
 }
-
